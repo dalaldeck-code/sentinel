@@ -4,14 +4,15 @@ import {
   scanSecrets,
   scanPatterns,
   parseDependencies,
+  scanDependencies,
   summarize,
   sortBySeverity,
 } from '@sentinel/core';
 
 /**
- * Run the full scan from the browser. Secrets + patterns + manifest parsing
- * happen locally (code never leaves the page); only the resolved dependency
- * list is POSTed to /api/osv for the CVE lookup.
+ * Run the full scan entirely in the browser. Secrets + patterns + manifest
+ * parsing happen locally (code never leaves the page); the CVE lookup calls
+ * OSV.dev directly (it allows CORS), so there's no backend at all.
  */
 export async function scanInBrowser(files) {
   const secrets = scanSecrets(files);
@@ -22,14 +23,9 @@ export async function scanInBrowser(files) {
   let osvError = null;
   if (deps.packages.length) {
     try {
-      const res = await fetch('/api/osv', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ deps }),
-      });
-      const data = await res.json();
-      dependencies = data.findings || [];
-      osvError = data.error || null;
+      // OSV.dev supports CORS, so we query it straight from the browser — no
+      // backend needed, which keeps the whole app a static, drag-deployable site.
+      dependencies = await scanDependencies(deps, { fetchImpl: fetch });
     } catch (err) {
       osvError = String(err?.message || err);
     }

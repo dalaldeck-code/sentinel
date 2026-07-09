@@ -1,5 +1,6 @@
-# Deployed via Netlify's monorepo filter:  netlify deploy --build --filter @sentinel/web
-# Netlify sets the package base (apps/web) and auto-detects the Next.js build;
-# the Next runtime turns /api/osv into a Netlify Function.
-[[plugins]]
-  package = "@netlify/plugin-nextjs"
+# Sentinel web app — now a fully static export (OSV is queried from the browser).
+# Deploy via Netlify's monorepo filter:  netlify deploy --build --filter @sentinel/web
+# Or just drag the built `out/` folder to netlify.com/drop.
+[build]
+  command = "npm run build"
+  publish = "out"
