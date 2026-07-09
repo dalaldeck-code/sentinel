@@ -1,0 +1,17 @@
+{
+  "name": "sentinel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sentinel — scans a repo for exposed secrets, vulnerable dependencies, and risky code patterns. Shared core engine + Node CLI + web dashboard.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "scan": "node packages/cli/bin/sentinel.js",
+    "test": "node packages/core/test/run.js",
+    "dev:web": "npm run dev --workspace @sentinel/web",
+    "build:web": "npm run build --workspace @sentinel/web"
+  }
+}

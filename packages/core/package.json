@@ -1,0 +1,13 @@
+{
+  "name": "@sentinel/core",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Sentinel scanning engine: secrets, dependency CVEs (OSV.dev), and risky-code patterns. Environment-agnostic — no filesystem access.",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src"
+  ]
+}

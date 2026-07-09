@@ -1,0 +1,12 @@
+{
+  "name": "vuln-fixture",
+  "version": "1.0.0",
+  "description": "Deliberately vulnerable fixture for Sentinel tests. Do not install.",
+  "dependencies": {
+    "lodash": "4.17.4",
+    "minimist": "1.2.0"
+  },
+  "devDependencies": {
+    "handlebars": "4.0.11"
+  }
+}
